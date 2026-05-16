@@ -13,6 +13,7 @@ const userSchema = new mongoose.Schema({
     url: { type: String, default: "" },
     public_id: { type: String, default: "" },
   },
+
   refreshToken: {
     type: String,
     default: "",

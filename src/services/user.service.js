@@ -72,10 +72,28 @@ const userService = {
     if (!comfirmPassword) {
       throw new BadRequestException("Bạn đã nhập sai mật khẩu");
     }
+    const payload = {
+      id: user._id,
+      email: user.email,
+      role: user.role,
+    };
+    const accessToken = jwt.sign(payload, ACCESS_TOKEN_SECRET, {
+      expiresIn: ACCESS_TOKEN_EXPIRED,
+    });
+    const refreshToken = jwt.sign(payload, REFRESH_TOKEN_SECRET, {
+      expiresIn: REFRESH_TOKEN_EXPIRED,
+    });
+    user.refreshToken = refreshToken;
+    await user.save();
     const userObject = user.toObject();
     delete userObject.password;
     delete userObject.refreshToken;
-    return userObject;
+
+    return {
+      userObject,
+      accessToken,
+      refreshToken,
+    };
   },
   update: async (req) => {
     const id = req.params.id;
