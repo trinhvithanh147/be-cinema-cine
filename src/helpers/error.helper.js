@@ -45,17 +45,10 @@ class UnauthorizedError extends Error {
     this.code = 401; // Chưa đăng nhập // token sai
   }
 }
-class ConflictException extends Error {
-  constructor(message = "ConflictException") {
-    super(message);
-    this.code = 409; // dữ liệu bị trùng // xung đột
-  }
-}
 
 module.exports = {
   handleError,
   BadRequestException,
   ForbiddenException,
   UnauthorizedError,
-  ConflictException,
 };
